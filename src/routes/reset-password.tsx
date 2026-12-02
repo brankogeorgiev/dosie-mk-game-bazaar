@@ -1,0 +1,7 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState,useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { pageHead } from "@/lib/seo";
+export const Route=createFileRoute('/reset-password')({head:()=>pageHead('Ресетирај лозинка','Поставете нова лозинка.',true),component:Reset});
+function Reset(){const [ready,setReady]=useState(false);const [message,setMessage]=useState('');useEffect(()=>{const recovery=window.location.hash.includes('type=recovery');supabase.auth.getUser().then(({data})=>setReady(!!data.user&&recovery));const {data}=supabase.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY')setReady(true);});return()=>data.subscription.unsubscribe();},[]);return <form className="max-w-md mx-auto px-6 py-20" onSubmit={async e=>{e.preventDefault();const password=String(new FormData(e.currentTarget).get('password'));const {error}=await supabase.auth.updateUser({password});setMessage(error?'Не успеа промената. Обидете се повторно.':'Лозинката е успешно променета.');}}><h1 className="text-3xl mb-8">Нова лозинка</h1>{ready?<><label>Лозинка<input name="password" type="password" minLength={8} required className="w-full border border-border bg-card p-3 mt-3 mb-5 rounded-md"/></label><Button>Зачувај лозинка</Button></>:<p className="text-muted-foreground">Отворете ја врската за ресетирање од вашата е-пошта.</p>}<p role="status" className="mt-5 text-gold">{message}</p></form>;}

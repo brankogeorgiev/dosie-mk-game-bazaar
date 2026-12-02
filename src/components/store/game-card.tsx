@@ -1,0 +1,14 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Clock3, Users, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import type { Game } from "@/lib/store-queries";
+import { gameCover } from "@/lib/game-images";
+import { formatMKD, formatDuration, unitPrice, DIFFICULTY_LABELS } from "@/lib/format";
+import { useCart } from "@/lib/cart";
+export function GameCard({ game, index = 0 }: { game: Game; index?: number }) {
+ const cart = useCart(); const available = game.status === "published" && game.stock > 0;
+ return <article className="group overflow-hidden border border-border bg-card rounded-md transition-all duration-300 hover:border-gold/50">
+ <Link to="/games/$slug" params={{ slug: game.slug }} className="block relative overflow-hidden aspect-[4/3]"><img src={gameCover(game)} alt={game.title} width={1200} height={912} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"/><div className="absolute left-4 top-4 flex gap-2 text-[10px] font-bold uppercase"><span className="bg-background/85 text-gold px-3 py-1.5 border border-gold/30">ДОСИЕ 00{index+1}</span>{game.sale_price && <span className="bg-primary text-primary-foreground px-3 py-1.5">Акција</span>}{game.is_new && <span className="bg-paper text-paper-foreground px-3 py-1.5">{available ? "Ново" : "Наскоро"}</span>}</div><span className="absolute bottom-4 right-4 grid place-items-center size-9 rounded-full bg-background/80 border border-border"><ArrowUpRight size={17}/></span></Link>
+ <div className="p-6"><p className="text-[10px] uppercase text-gold font-semibold mb-3">{DIFFICULTY_LABELS[game.difficulty]} истрага</p><Link to="/games/$slug" params={{slug:game.slug}}><h3 className="text-2xl leading-tight min-h-16">{game.title}</h3></Link><p className="text-sm leading-relaxed text-muted-foreground mt-3 line-clamp-2 min-h-12">{game.short_description}</p><div className="flex gap-5 text-xs text-muted-foreground mt-5 pb-5 border-b border-border"><span className="flex gap-2 items-center"><Users size={14}/>{game.min_players}–{game.max_players} играчи</span><span className="flex gap-2 items-center"><Clock3 size={14}/>{formatDuration(game.duration_minutes)}</span></div><div className="mt-5 flex items-center justify-between gap-3"><div><strong className="text-lg">{formatMKD(unitPrice(game))}</strong>{game.sale_price && <span className="block text-xs line-through text-muted-foreground">{formatMKD(game.price)}</span>}</div><Button size="sm" variant="outline" disabled={!available} onClick={()=>{cart.add({gameId:game.id,slug:game.slug,title:game.title,price:unitPrice(game),stock:game.stock});toast.success("Досието е додадено во кошничката.");}}><ShoppingBag/>{available ? "Во кошничка" : "Наскоро"}</Button></div></div></article>;
+}

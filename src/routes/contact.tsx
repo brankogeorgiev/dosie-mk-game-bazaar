@@ -1,0 +1,5 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/seo";
+import { Button } from "@/components/ui/button";
+export const Route=createFileRoute('/contact')({head:()=>pageHead('Контакт','Останете на трагата.'),component:Page});
+function Page(){return <div className="max-w-3xl mx-auto px-6 py-16"><p className="text-xs text-gold uppercase mb-4">Досие МК</p><h1 className="text-4xl sm:text-5xl mb-6">Контакт</h1><p className="text-lg text-muted-foreground mb-8">Останете на трагата.</p><section className="py-8 border-b border-border"><h2 className="text-2xl mb-4">Пишете ни</h2><p className="text-muted-foreground leading-8">За прашања во врска со досиејата или нарачките, испратете порака со бројот на нарачката. Контактните податоци ќе бидат објавени кога ќе ги потврдиме.</p></section><section className="py-8 border-b border-border"><h2 className="text-2xl mb-4">Македонија</h2><p className="text-muted-foreground leading-8">Досијата се достапни со достава низ Македонија.</p></section><Button asChild className="mt-10"><Link to="/games">Истражете ги досиејата</Link></Button></div>;}
