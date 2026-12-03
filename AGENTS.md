@@ -34,3 +34,4 @@ use the editor.
 - Use database RPC transactions for checkout, inventory and coupon consumption so client-supplied prices are never trusted.
 - Staff invitations must grant roles only after email verification; authorization is enforced by database policies, not client UI state.
 - Public loader queries use server functions with a request-scoped publishable client; browser mutations use generated clients and database access policies.
+- Shared public settings and delivery methods are preloaded by the root route so announcements and homepage copy read their configured values.
