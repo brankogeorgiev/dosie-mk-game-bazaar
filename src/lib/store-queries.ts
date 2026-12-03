@@ -1,3 +1,4 @@
+import { getPublicGames, getPublicGame, getPublicDelivery, getPublicSettings } from "./store.functions";
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
@@ -8,29 +9,13 @@ export type DeliveryMethod = Database["public"]["Tables"]["delivery_methods"]["R
 export const gamesQuery = () =>
   queryOptions({
     queryKey: ["games"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("games")
-        .select("*, categories(name, slug)")
-        .in("status", ["published", "coming_soon", "out_of_stock"])
-        .order("sort_order");
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => getPublicGames(),
   });
 
 export const gameQuery = (slug: string) =>
   queryOptions({
     queryKey: ["game", slug],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("games")
-        .select("*, categories(name, slug), game_images(*)")
-        .eq("slug", slug)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => getPublicGame({ data: { slug } }),
   });
 
 export const reviewsQuery = (gameId: string) =>
@@ -61,11 +46,7 @@ export const categoriesQuery = () =>
 export const deliveryQuery = () =>
   queryOptions({
     queryKey: ["delivery"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("delivery_methods").select("*").eq("active", true).order("sort_order");
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => getPublicDelivery(),
   });
 
 export type GeneralSettings = {
@@ -78,8 +59,7 @@ export const settingsQuery = () =>
   queryOptions({
     queryKey: ["settings"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("site_settings").select("key, value");
-      if (error) throw error;
+      const data = await getPublicSettings();
       const map = Object.fromEntries(data.map((r) => [r.key, r.value]));
       return {
         general: map["general"] as unknown as GeneralSettings,

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store architecture
+- Keep reusable store UI in `src/components/store`, formatting and query helpers in `src/lib`; routes remain focused on their content.
+- Use database RPC transactions for checkout, inventory and coupon consumption so client-supplied prices are never trusted.
+- Staff invitations must grant roles only after email verification; authorization is enforced by database policies, not client UI state.
+- Public loader queries use server functions with a request-scoped publishable client; browser mutations use generated clients and database access policies.
