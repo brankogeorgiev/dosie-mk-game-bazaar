@@ -1,7 +1,13 @@
 # Store roadmap
-- [ ] Storefront, catalog, product details, cart and cash-on-delivery checkout
-- [ ] Customer authentication, profile, order history and favorites
-- [ ] Staff dashboard with games, orders, coupons and settings management
-- [ ] Verify checkout and access rules
-- [ ] Advanced CMS, reporting, media management, promotion rules and email notifications (next stage)
-- [ ] Assign full administrator access to the supplied email
+## Completed and checked
+- [x] Logo-based storefront, searchable catalog, product pages and refresh-persistent guest cart
+- [x] Atomic cash-on-delivery checkout, stock validation, coupons and order confirmation/tracking
+- [x] Email/social sign-in, profile editing and customer order history
+- [x] Staff overview, game editing, order status/payment updates, coupon management and settings storage
+- [x] Guest checkout and staff editing exercised in the browser; customer staff-page access denied; pricing tests passed
+- [x] Administrator invitation reserved for the supplied email
+## Remaining from the full brief
+- [ ] Administrator must register and verify the supplied email before access is activated
+- [ ] Advanced CMS and section reordering, branded media management, complete promotion/bundle rules, reporting, granular content permissions, review moderation, saved addresses, account deletion, favorites view and cart synchronization
+- [ ] Transactional email notifications need a verified sender domain; no email delivery is simulated
+- [ ] Confirm real contact details, delivery/pickup settings and product prices before publishing
