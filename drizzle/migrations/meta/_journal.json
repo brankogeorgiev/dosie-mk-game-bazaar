@@ -15,6 +15,13 @@
       "when": 1796285851899,
       "tag": "0001_verified_staff_invitation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796469795997,
+      "tag": "0002_store_promotions_and_safe_game_removal",
+      "breakpoints": true
     }
   ]
 }

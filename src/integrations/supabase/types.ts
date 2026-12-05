@@ -453,6 +453,7 @@ export type Database = {
           payment_status: Database["public"]["Enums"]["payment_status"]
           phone: string
           postal_code: string | null
+          promotion_name: string | null
           status: Database["public"]["Enums"]["order_status"]
           subtotal: number
           total: number
@@ -485,6 +486,7 @@ export type Database = {
           payment_status?: Database["public"]["Enums"]["payment_status"]
           phone: string
           postal_code?: string | null
+          promotion_name?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           subtotal: number
           total: number
@@ -516,6 +518,7 @@ export type Database = {
           payment_status?: Database["public"]["Enums"]["payment_status"]
           phone?: string
           postal_code?: string | null
+          promotion_name?: string | null
           status?: Database["public"]["Enums"]["order_status"]
           subtotal?: number
           total?: number
@@ -564,6 +567,55 @@ export type Database = {
           marketing_consent?: boolean
           phone?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      promotions: {
+        Row: {
+          active: boolean
+          bundle_quantities: NonNullable<Json>
+          buy_quantity: number
+          created_at: string
+          ends_at: string | null
+          free_quantity: number
+          game_ids: string[]
+          id: string
+          kind: string
+          min_order: number
+          name: string
+          starts_at: string | null
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          bundle_quantities?: NonNullable<Json>
+          buy_quantity?: number
+          created_at?: string
+          ends_at?: string | null
+          free_quantity?: number
+          game_ids?: string[]
+          id?: string
+          kind: string
+          min_order?: number
+          name: string
+          starts_at?: string | null
+          value?: number
+        }
+        Update: {
+          active?: boolean
+          bundle_quantities?: NonNullable<Json>
+          buy_quantity?: number
+          created_at?: string
+          ends_at?: string | null
+          free_quantity?: number
+          game_ids?: string[]
+          id?: string
+          kind?: string
+          min_order?: number
+          name?: string
+          starts_at?: string | null
+          value?: number
         }
         Relationships: []
       }
@@ -687,6 +739,7 @@ export type Database = {
         Args: { _code: string; _subtotal: number }
         Returns: Json
       }
+      delete_game: { Args: { _id: string }; Returns: undefined }
       get_order_by_token: {
         Args: { _number: string; _token: string }
         Returns: Json
@@ -706,6 +759,14 @@ export type Database = {
           _customer: Json
           _delivery_method_id: string
           _idempotency_key: string
+          _items: Json
+        }
+        Returns: Json
+      }
+      quote_order: {
+        Args: {
+          _coupon_code?: string
+          _delivery_method_id?: string
           _items: Json
         }
         Returns: Json
