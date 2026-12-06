@@ -35,3 +35,5 @@ use the editor.
 - Staff invitations must grant roles only after email verification; authorization is enforced by database policies, not client UI state.
 - Public loader queries use server functions with a request-scoped publishable client; browser mutations use generated clients and database access policies.
 - Shared public settings and delivery methods are preloaded by the root route so announcements and homepage copy read their configured values.
+- Automatic offers and coupon discounts are priced only by `quote_order`; checkout applies the single best discount so cart displays and placed orders cannot disagree.
+- Superadmins alone manage promotions and permanent game deletion; deletion keeps historical order lines.
